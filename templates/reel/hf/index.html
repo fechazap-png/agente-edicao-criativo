@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><title>Demo biblioteca</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="motion-lib.css"><script src="motion-lib.js"></script>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<div id="root" class="ml-root ml-creme" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-fps="30" data-duration="14.2">
+  <div id="bg" style="position:absolute;inset:0"></div>
+  <div id="A" class="ml-scene"><div id="a1" class="ml-cap big" style="top:760px"></div></div>
+  <div id="B" class="ml-scene"><div id="b1" class="ml-cap" style="top:330px"></div><div id="b2" class="ml-cap" style="top:1060px"></div></div>
+  <div id="C" class="ml-scene"><div id="c1" class="ml-cap" style="top:300px"></div></div>
+  <div id="D" class="ml-scene"><div id="d1" class="ml-cap big" style="top:620px"></div><div id="d2" class="ml-cap" style="top:1180px"></div></div>
+</div>
+<script>
+(function () {
+  const root = document.getElementById("root"), tl = gsap.timeline({ paused: true });
+  ML.install(root); ML.bg("#bg", tl, 14.2);
+  /* A 0.2–3.2 · gancho: palavras saem do desfoque, uma em serif verde, pílulas pop */
+  ML.show(tl, "#A", 0.2);
+  const a1 = ML.cap("#a1", "A nova corrida dos *ratos*"); ML.wordsIn(tl, a1, [0.3, 0.55, 0.8, 1.05, 1.3]);
+  const pA = ML.pill("#A", "é criar conteúdo", "g", 540, 960), pB = ML.pill("#A", "e construir uma marca pessoal", "o", 540, 1060);
+  const n = document.createElement("div"); n.className = "ml-num"; n.style.top = "1300px"; n.textContent = "0"; document.getElementById("A").appendChild(n); tl.fromTo(n, {opacity:0, y:30}, {opacity:1, y:0, duration:.3}, 1.7); ML.counter(tl, n, 0, 30, 1.8, 0.9);
+  ML.pillPop(tl, pA, 1.5); ML.pillPop(tl, pB, 1.9);
+  ML.smearOut(tl, "#A", 3.0);                              // faixas verticais; ~0,1 s de branco
+  /* B 3.4–7.4 · dor: calendário de 28 checks */
+  ML.show(tl, "#B", 3.4);
+  const b1 = ML.cap("#b1", "mas agora precisa postar *todo santo dia*"); ML.wordsIn(tl, b1, 3.45, { step: 0.2 });
+  const cells = ML.checkGrid("#B", 90, 560); ML.checkFill(tl, cells, 3.9, { each: 0.05 });
+  const b2 = ML.cap("#b2", "pra sua empresa não *desaparecer*"); ML.wordsIn(tl, b2, 5.5, { step: 0.2 });
+  ML.smearOut(tl, "#B", 7.2);
+  /* C 7.6–10.9 · mecanismo: hexágonos acendem 1→4, legenda cinza embaixo */
+  ML.show(tl, "#C", 7.6);
+  const c1 = ML.cap("#c1", "Cada conteúdo deveria fazer *pelo menos uma* dessas coisas"); ML.wordsIn(tl, c1, 7.65, { step: 0.17 });
+  const L = ["atrair uma pessoa nova", "fazer alguém confiar mais em você", "levar alguém pra sua agenda", "aproximar alguém da compra"], X = [330, 750, 330, 750], Y = [620, 620, 1010, 1010];
+  L.forEach((lab, i) => { const h = ML.hex("#C", i + 1, lab, X[i], Y[i]); ML.hexFill(tl, h, 8.8 + i * 0.45); });
+  ML.smearOut(tl, "#C", 10.7, { dir: "x" });
+  /* D 11.1–14.2 · CTA */
+  ML.show(tl, "#D", 11.1);
+  const d1 = ML.cap("#d1", "Clique em"); ML.wordsIn(tl, d1, 11.15, { step: 0.2 });
+  const k = ML.cta("#D", "Saiba mais →", 900); ML.ctaClick(tl, k, 11.6);
+  const d2 = ML.cap("#d2", "e assista enquanto ela *ainda* tá no ar"); ML.wordsIn(tl, d2, 12.0, { step: 0.16 });
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script></body></html>

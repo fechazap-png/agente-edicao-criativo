@@ -15,7 +15,7 @@ Abordagem escolhida: **B, skills + gerador de projeto**. Não há CLI orquestrad
 - Referências consolidadas: regras do dono, estilos de referência, glossário de edição, ambientes (Mac e ASUS).
 - Templates de projeto de Reel, com tema creme, fontes de licença livre e trava de render.
 - Scripts: gerador de projeto, trava e vigia de render, `doctor.sh`, QA (freeze, black, LUFS, zona segura), `scan-segredos.sh`, `testar.sh`.
-- Sons CC0 (958 arquivos, ~8 MB) e manifesto do banco Mixkit (sem os áudios do Mixkit).
+- Sons CC0 (954 arquivos, ~8 MB) e manifesto do banco Mixkit (sem os áudios do Mixkit).
 
 **Fora:** vídeos e renders; chaves e tokens; voz clonada; prints, zips de WhatsApp e nomes de clientes; o áudio do Mixkit; modelos (Whisper, BiRefNet); CLI orquestrador; as skills de terceiros (HyperFrames e similares), que são referenciadas e não copiadas.
 
@@ -38,7 +38,7 @@ agente-edicao-criativo/
 ├── scripts/                      novo-reel.sh, trava-render.sh, vigia-render.sh,
 │                                 doctor.sh, scan-segredos.sh, testar.sh, qa/
 ├── catalog/
-│   ├── sounds/cc0/               uisfx (936) + openverse-cc0 (22), com licenças
+│   ├── sounds/cc0/               uisfx (936) + openverse-cc0 (18), com licenças
 │   └── manifesto-mixkit.json     nome, link e licença; sem áudio
 ├── tests/
 └── docs/                         ARQUITETURA.md, MAPA-DE-SKILLS.md, superpowers/
@@ -98,7 +98,7 @@ Skills de terceiros que o repositório **referencia por nome e verifica no `doct
 
 ## 8. Sons e licenças
 
-- `uisfx` (936 mp3, 4 estilos × 78) e `openverse-cc0` (22): licença CC0, copiáveis; vão com `LICENSE-AUDIO` e créditos.
+- `uisfx` (936 mp3, 12 estilos × 78) e `openverse-cc0` (18 faixas, com `creditos.json` por faixa): licença CC0, copiáveis; vão com `LICENSE-AUDIO` e créditos. Total: 954 sons, ~8 MB.
 - Mixkit (83 arquivos, 45 MB): licença própria que não permite redistribuir os arquivos soltos. Entra só `manifesto-mixkit.json` e `scripts/baixar-mixkit.sh`; cada máquina baixa o seu.
 - `testar.sh` falha se um áudio fora do manifesto CC0 aparecer no repositório.
 
@@ -106,6 +106,7 @@ Skills de terceiros que o repositório **referencia por nome e verifica no `doct
 
 - `install.sh` (Mac/Linux) e `install.ps1` (Windows) copiam `skills/*` para `~/.claude/skills`. Rodar duas vezes dá o mesmo resultado. Se uma skill instalada foi alterada, guarda `.bak` em vez de sobrescrever.
 - A variável `AEC_SKILLS_DIR` troca o destino, usada nos testes.
+- As skills instaladas não enxergam o repositório. Por isso o `install.sh` grava o caminho absoluto dele em `<destino>/agente-edicao-criativo/AEC_HOME`, e cada `SKILL.md` começa mandando ler esse arquivo e usar `AEC_HOME/references`, `AEC_HOME/scripts`, `AEC_HOME/templates` e `AEC_HOME/catalog`. O repositório precisa continuar clonado na máquina.
 - Depois da instalação, `scripts/doctor.sh` confere ffmpeg, node, python, Chrome, o modelo do Whisper e as skills de terceiros, e diz o que falta. Não instala nada sozinho.
 
 ## 10. Testes
@@ -128,7 +129,7 @@ Poucos, sem framework (bash e python com `assert`), todos por `scripts/testar.sh
 
 ## 12. Segurança e publicação
 
-- `scan-segredos.sh` como hook de pré-commit: bloqueia chaves e tokens (`sk-`, `xi-api`, `ghp_`), telefone, e-mail, Pix e o caminho `~/.config/elevenlabs`, com palavras inteiras.
+- `scan-segredos.sh` como hook de pré-commit: bloqueia chaves e tokens de API (prefixos conhecidos), telefone, e-mail, Pix e o caminho da pasta de chaves da ElevenLabs, com palavras inteiras.
 - `.gitignore`: `*.mp4`, `*.mov`, `*.wav`, `out/`, `work/`, modelos e voz clonada; exceção única `catalog/sounds/cc0/*.mp3`. Teto de 50 MB para o repositório.
 - Repositório criado **privado** na conta `fechazap-png`. O push usa o token dessa conta só no comando (`GH_TOKEN` obtido com `gh auth token --user fechazap-png`), sem trocar o login ativo do `gh`.
 - **Antes de qualquer push**: mostrar ao dono a lista de arquivos, o tamanho e o resultado do `scan-segredos.sh`, e esperar o OK. O desenvolvimento acontece em git local; nada sai da máquina sem esse OK.

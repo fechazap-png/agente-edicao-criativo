@@ -1,0 +1,40 @@
+/* Biblioteca de motion · estilo "paradoxo" (anúncio Lucas Félix) adaptado para Reels 1080x1920.
+   Tema: classe no #root → .ml-creme (PADRÃO desde 16/11: creme 60 / verde 30 / laranja 10), .ml-claro (branco + verde) ou .ml-invicta (verde escuro + lata). */
+@font-face { font-family: "MLSans"; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "MLSans"; src: url(fonts/inter-tight-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "MLSerif"; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-style: italic; }
+
+.ml-claro   { --ml-bg: #FFFFFF; --ml-ink: #101813; --ml-mute: #9AA39D; --ml-acc: #2AB24B; --ml-acc-ink: #FFFFFF; --ml-line: #D9DEDA; --ml-halo: rgba(42,178,75,.22); }
+.ml-invicta { --ml-bg: #06271F; --ml-ink: #F6F1E7; --ml-mute: #7E9A90; --ml-acc: #D6E230; --ml-acc-ink: #06271F; --ml-line: rgba(246,241,231,.28); --ml-halo: rgba(214,226,48,.16); }
+/* 60/30/10 (pedido do dono 16/11, ref. card "VELTRO V1"): creme 60% fundo · verde 30% tinta + painéis (.ml-sec) · laranja 10% só no destaque */
+.ml-creme   { --ml-bg: #EFE8DA; --ml-ink: #06271F; --ml-mute: #7C8A80; --ml-acc: #D2552B; --ml-acc-ink: #F6F1E7; --ml-line: rgba(6,39,31,.16); --ml-halo: rgba(6,39,31,.10);
+              --ml-sec: #06271F; --ml-sec-ink: #F6F1E7; --ml-fill: #06271F; --ml-arc: #06271F; }
+.ml-sec { background: var(--ml-sec, var(--ml-ink)); color: var(--ml-sec-ink, var(--ml-bg)); }
+
+.ml-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ml-bg); color: var(--ml-ink); font-family: "MLSans", "Inter", sans-serif; font-weight: 700; }
+.ml-scene { position: absolute; inset: 0; visibility: hidden; transform-origin: 50% 50%; }
+
+/* legenda: sans bold apertada + UMA palavra em serif itálico na cor de destaque (marque com *palavra*) */
+.ml-cap { position: absolute; left: 60px; width: 960px; text-align: center; font-size: 66px; line-height: 1.18; letter-spacing: -.035em; }
+.ml-cap .w { display: inline-block; margin: 0 .13em; white-space: nowrap; }
+.ml-cap .acc { font-family: "MLSerif", serif; font-style: italic; font-weight: 400; font-size: 1.3em; letter-spacing: -.01em; color: var(--ml-acc); line-height: .9; }
+.ml-cap.mute { color: var(--ml-mute); font-size: 46px; }
+.ml-cap.big { font-size: 84px; }
+
+/* componentes */
+.ml-pill { position: absolute; display: inline-block; padding: 14px 34px; border-radius: 999px; font-size: 38px; letter-spacing: -.02em; white-space: nowrap; transform: translateX(-50%); }
+.ml-pill.g { background: var(--ml-acc); color: var(--ml-acc-ink); }
+.ml-pill.o { border: 3px solid var(--ml-ink); color: var(--ml-ink); }
+.ml-chk { position: absolute; border-radius: 18px; background: var(--ml-line); opacity: .55; display: flex; align-items: center; justify-content: center; }
+.ml-chk svg { width: 54%; opacity: 0; }
+.ml-hexwrap { position: absolute; width: 190px; text-align: center; transform: translateX(-50%); }
+.ml-hexwrap svg { width: 190px; height: 190px; overflow: visible; }
+.ml-lab { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; color: var(--ml-ink); margin-top: 8px; }
+.ml-btn { position: absolute; left: 50%; width: 560px; height: 120px; margin-left: -280px; border-radius: 999px; background: var(--ml-acc); color: var(--ml-acc-ink); font-size: 54px; line-height: 120px; text-align: center; letter-spacing: -.03em; box-shadow: 0 20px 60px var(--ml-halo); }
+.ml-ring { position: absolute; left: 50%; width: 640px; height: 190px; margin-left: -320px; border-radius: 999px; border: 3px solid var(--ml-acc); opacity: 0; }
+.ml-cur { position: absolute; width: 64px; height: 64px; }
+.ml-num { font-size: 170px; letter-spacing: -.05em; line-height: 1; position: absolute; width: 1080px; text-align: center; }
+
+/* fundo: halos borrados nos cantos + arcos finos */
+.ml-halo { position: absolute; border-radius: 50%; border: 44px solid var(--ml-halo); filter: blur(22px); }
+.ml-arc  { position: absolute; border-radius: 50%; border: 3px solid var(--ml-arc, var(--ml-acc)); opacity: .35; clip-path: inset(0 0 50% 50%); }

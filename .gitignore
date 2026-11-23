@@ -1,0 +1,34 @@
+# Vídeo e áudio (nunca entram)
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.flac
+
+# Pastas de trabalho de qualquer reel (as .gitkeep do modelo ficam)
+**/out/*
+**/work/*
+**/final/*
+!templates/reel/out/.gitkeep
+!templates/reel/work/.gitkeep
+!templates/reel/final/.gitkeep
+
+# Modelos
+*.onnx
+*.pt
+*.safetensors
+*.bin
+
+# Voz clonada
+voz*/
+clone*/
+
+# Trava, vigia e backups
+.render-lock
+.vigia.pid
+*.bak.*
+
+# Exceção única de áudio: catálogo CC0 (cada arquivo consta em manifesto-cc0.json)
+!catalog/sounds/cc0/**/*.mp3
+!catalog/sounds/cc0/**/*.wav
