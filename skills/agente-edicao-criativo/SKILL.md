@@ -15,7 +15,7 @@ AEC_HOME="$(cat ~/.claude/skills/agente-edicao-criativo/AEC_HOME)"
 
 Se o arquivo `AEC_HOME` não existir, rode `install.sh` do repositório. Use `$AEC_HOME/references`, `$AEC_HOME/scripts`, `$AEC_HOME/templates` e `$AEC_HOME/catalog`. Dentro do repositório, as mesmas referências estão em [`../../references/`](../../references/).
 
-Scripts: `novo-reel.sh`, `trava-render.sh`, `vigia-render.sh`, `doctor.sh`, `scan-segredos.sh`, `testar.sh`, `qa/`.
+Scripts (no Windows, use os equivalentes `.ps1` em `$AEC_HOME\scripts\windows\`, via `powershell -ExecutionPolicy Bypass -File`): `novo-reel.sh`, `trava-render.sh`, `vigia-render.sh`, `doctor.sh`, `scan-segredos.sh`, `testar.sh`, `qa/`.
 
 ## Para que serve
 
