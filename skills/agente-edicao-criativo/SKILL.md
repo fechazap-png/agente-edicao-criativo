@@ -86,6 +86,18 @@ Siga na ordem. Pergunte só o que bloqueia de verdade. Para o resto, escolha o p
 
 Todas as skills de terceiros são citadas pelo nome e conferidas pelo `doctor.sh`. Nenhuma é copiada para o repositório.
 
+## Skills de apoio
+
+Chame sozinho, sem o dono pedir. As regras do dono (paleta, fontes, som só de arquivo real, nada na nuvem) valem acima das regras delas.
+
+| Skill | Quando chamar | Limite |
+|---|---|---|
+| `marketing-psychology` | Fase 3, antes de fechar roteiro, gancho, CTA, preço ou objeção, junto com `aec-formatos` | número, prova e escassez só se forem reais |
+| `motionmaxxing` | Fase 4, só em peça especial: abertura, lançamento ou cena "hero" | o resto do motion fica no `aec-motion`; não usa a paleta, as fontes nem o som dela |
+| `website-to-video` | só quando a origem do vídeo é um site (tour ou showcase) | recusar áudio e narração na nuvem (HeyGen); lançamento de produto não entra aqui |
+
+`ecc:motion-foundations` (React) e `ecc:video-editing` (fluxo genérico) ficam fora deste agente.
+
 ## Limites do ambiente (resumo)
 
 No Mac M1 de 8 GB: um render por vez, `--workers 3` (1 quando há vídeo + máscara), swap abaixo de 3 GB antes de começar e nunca ler de `~/Desktop` sem `ls -lO` (iCloud dataless). No ASUS a CPU é mais fraca e não há Vision. Começar em `--workers 1`. Comparação e medidas em `references/ambientes.md`.

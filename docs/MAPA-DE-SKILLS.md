@@ -13,6 +13,18 @@ Este mapa diz qual skill dispara em cada caso, o que ela lê e quais scripts usa
 
 Outras skills de terceiros citadas por nome: `style-sampling` (amostrar o estilo de uma referência). O `doctor.sh` confere se cada uma está instalada. Nenhuma é copiada para o repositório.
 
+## Skills de apoio: o que roda junto
+
+Decisão do dono em 25/11/2026. A análise leu descrição, seções e trechos de cada skill; nenhuma foi testada junto com o agente num vídeo real.
+
+| Skill | Veredito | Quando | Cuidado |
+|---|---|---|---|
+| `marketing-psychology` | junto | fase 3: gancho, CTA, preço, objeção | só conhecimento, sem dependências; número e escassez só se forem reais |
+| `motionmaxxing` | junto, em peça especial | fase 4: abertura, lançamento, cena "hero" | sobrepõe o `aec-motion`; tem biblioteca e gates próprios; paleta, fontes e som seguem as regras do dono |
+| `website-to-video` | só com origem em site | tour ou showcase de uma página | pode puxar áudio e narração do HeyGen, o que contraria "som sem API" |
+| `ecc:motion-foundations` | não juntar | app React/Next.js | é para `motion/react`; os vídeos usam HyperFrames (HTML + GSAP) |
+| `ecc:video-editing` | não juntar | referência avulsa de cortes em ffmpeg | repete o orquestrador e leva a fal.ai, Descript e CapCut |
+
 ## Sobreposição com a skill antiga
 
-`agente-edicao-video` (instalada antes) dispara com os mesmos gatilhos do orquestrador. O `doctor.sh` avisa e sugere removê-la à mão. O repositório não a altera.
+`agente-edicao-video` (instalada antes) dispara com os mesmos gatilhos do orquestrador. O `doctor.sh` avisa se ela estiver instalada. No Mac do dono ela foi movida em 25/11/2026 para `~/.claude/skills-desativadas/` (para voltar, mova a pasta de volta para `~/.claude/skills/`). O repositório não a altera.

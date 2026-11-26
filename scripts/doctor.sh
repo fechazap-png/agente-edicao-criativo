@@ -68,7 +68,10 @@ for s in hyperframes:"compor e renderizar motion" \
          embedded-captions:"legendas embutidas" \
          talking-head-recut:"recorte de fala para câmera" \
          motion-graphics:"motion graphics" \
-         style-sampling:"amostrar estilos de referência"; do
+         style-sampling:"amostrar estilos de referência" \
+         marketing-psychology:"gancho, CTA e objeção" \
+         motionmaxxing:"motion de peça especial" \
+         website-to-video:"vídeo a partir de site"; do
   nome="${s%%:*}"; uso="${s#*:}"
   if [ -f "$SKILLS/$nome/SKILL.md" ]; then linha OK "$nome" "-" "$uso"
   else linha FALTA "$nome" "-" "$uso"; fi
