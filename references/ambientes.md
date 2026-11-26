@@ -11,10 +11,10 @@ Sumário: 1. Máquinas lado a lado · 2. Memória, disco e trava de render · 3.
 | CPU / GPU | Apple M1 | AMD Ryzen 5 3500U (4 núcleos / 8 threads, 2,1 GHz base), Radeon Vega integrada; sem NVIDIA, sem CUDA |
 | RAM | 8 GB | 8 GB |
 | Disco | ~228 GB | a medir |
-| Sistema | macOS | a medir (Windows ou Linux) |
+| Sistema | macOS | Windows (decisão do dono; versão a medir) |
 | Pasta de skills | `~/.claude/skills` | a medir (`~/.claude/skills`; no Windows `%USERPROFILE%\.claude\skills`) |
-| Instalação | `install.sh` | `install.sh` (Linux/WSL) ou `install.ps1` (Windows) |
-| Memória antes de render | `sysctl vm.swapusage`, parar se swap > 3 GB | Windows: `Get-CimInstance Win32_OperatingSystem` e arquivo de paginação; Linux: `free -m`. Parar se memória livre < 20% |
+| Instalação | `install.sh` | `install.ps1` (Windows); scripts nativos em `scripts/windows/` (ainda não executados no ASUS) |
+| Memória antes de render | `sysctl vm.swapusage`, parar se swap > 3 GB | `scripts/windows/vigia-render.ps1`: memória disponível (CIM `Win32_PerfFormattedData_PerfOS_Memory`) e arquivo de paginação (`Win32_PageFileUsage`). Parar se disponível < 20%. Limites copiados do Mac, a medir |
 | Workers do HyperFrames | 3 (1 com vídeo + máscara) | começar em 1, no máximo 2 |
 | Recorte de pessoa | Vision da Apple (`recorte.swift`) | não existe; alternativa em CPU, a medir |
 | Whisper medium int8, 10 s de áudio | não registrado | a medir |

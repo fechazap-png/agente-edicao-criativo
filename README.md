@@ -11,6 +11,18 @@ cd agente-edicao-criativo
 scripts/doctor.sh     # confere ffmpeg, node, python, Chrome, Whisper e as skills de terceiros
 ```
 
+### Windows (ASUS)
+
+```powershell
+git clone <url-do-repositório> agente-edicao-criativo
+cd agente-edicao-criativo
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\doctor.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\medir-asus.ps1
+```
+
+Os scripts em `scripts/windows/` (`doctor`, `medir-asus`, `novo-reel`, `trava-render`, `vigia-render`) são o equivalente nativo dos `.sh`, sem precisar de WSL. **Ainda não foram executados no ASUS**: foram escritos a partir dos `.sh` e dependem do primeiro teste real. Os limites de `maquina-windows.conf` são os do Mac e estão marcados "a medir". `scan-segredos.sh` e `testar.sh` continuam em bash (Git Bash ou WSL); eles são de desenvolvimento, não de uso diário.
+
 O `install.sh` copia `skills/*` para `~/.claude/skills` e grava o caminho do repositório em `~/.claude/skills/agente-edicao-criativo/AEC_HOME`. Rodar duas vezes dá o mesmo resultado. Uma skill instalada que você alterou ganha `.bak` em vez de ser sobrescrita. Para instalar em outra pasta, use `AEC_SKILLS_DIR=/outra/pasta ./install.sh`.
 
 O `doctor.sh` só diz o que falta, sem instalar nada sozinho. Ele também avisa se a skill antiga `agente-edicao-video` ainda está instalada, porque ela duplica os gatilhos.
