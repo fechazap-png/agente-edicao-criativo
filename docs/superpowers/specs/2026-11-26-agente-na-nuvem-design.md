@@ -104,13 +104,14 @@ Cada receita tem uma checagem própria que roda com dados sintéticos.
 |---|---|---|
 | Essenciais | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-audio`, `hyperframes-cli` | `heygen-com/hyperframes` (Apache 2.0) |
 | Muito úteis | `talking-head-recut`, `embedded-captions` | idem |
-| Muito úteis | `marketing-psychology`, `real-sfx` | fonte não confirmada |
+| Muito úteis | `marketing-psychology` | `coreyhaines31/marketingskills` (MIT); a cópia instalada é idêntica ao commit `e4283c6616` |
+| Muito úteis | `real-sfx` | `Clipwing/skills`, pasta `skills/real-sfx`; 996 de 997 arquivos idênticos ao commit `edbefcbc34` (só o `config.json` local difere). O repositório não declara licença na raiz; o README da skill diz scripts MIT |
 | Ocasionais | `motion-graphics`, `style-sampling`, `website-to-video` | `heygen-com/hyperframes` |
 | Ocasionais | `motionmaxxing` (47 MB) | `Tejashmakwana/motionmaxxing` (tem licença) |
 
 - Nenhuma é copiada para o git. `instalar-terceiros.sh` instala da fonte, em versão fixada, e confere se as 13 estão presentes.
 - Na nuvem, quem chama o script é o gancho de início de sessão em `.claude/settings.json` (sai na hora fora da nuvem). Se o passo 0 mostrar que o script de preparação do ambiente funciona melhor, a chamada passa para ele.
-- `marketing-psychology` e `real-sfx`: confirmar a fonte; se não houver, o dono as ativa na conta do claude.ai.
+- `real-sfx`: instalar da fonte para uso próprio, sem redistribuir.
 - Se a instalação na nuvem não fizer a skill aparecer para o agente (a testar no passo 0), o caminho é ativar pela conta.
 - `real-sfx` depende de biblioteca de sons; na nuvem usa o banco do Drive.
 - `doctor.sh` passa a **falhar** quando faltar uma essencial e a avisar pelas demais.
@@ -120,7 +121,7 @@ Cada receita tem uma checagem própria que roda com dados sintéticos.
 Máquina Linux (Ubuntu 24.04, 4 vCPUs, 16 GB de RAM, 30 GB de disco), com Python, Node e Chrome.
 
 - `nuvem-setup.sh`: instala ffmpeg e as bibliotecas Python; precisa terminar em cerca de 5 minutos para o ambiente ficar em cache.
-- Rede: o padrão é limitado. Liberar a API da ElevenLabs, o site do Mixkit e a origem do modelo Whisper.
+- Rede: o padrão é limitado. Liberar a API da ElevenLabs, o site do Mixkit, a origem do modelo Whisper e os domínios de download do Drive (`drive.google.com`, `drive.usercontent.google.com`).
 - Chave: cadastrada como segredo de rede do ambiente. O agente não a vê, e ela nunca entra em arquivo.
 - Trava de render e vigia: adaptar o que hoje é só de macOS. `maquina.conf` ganha o perfil `nuvem`.
 - Acesso: a sessão precisa de permissão no repositório privado da conta `fechazap-png` (app do Claude no GitHub).
@@ -132,7 +133,11 @@ Máquina Linux (Ubuntu 24.04, 4 vCPUs, 16 GB de RAM, 30 GB de disco), com Python
 3. Roteiro (aprovação do dono) → montagem → render → QA.
 4. Entrega: arquivo na conversa e cópia no Drive. Envio por WhatsApp continua sendo feito no Mac.
 
-**Como o material entra** se decide no passo 0, testando nesta ordem com um arquivo de pelo menos 100 MB: (1) anexo na conversa; (2) Drive pelo conector. Vale o primeiro que funcionar. Se nenhum funcionar, vídeo com gravação grande fica no Mac (Remote Control) e a nuvem faz motion, roteiro e peças sem bruto.
+**O material entra por link do Drive** (decisão do dono em 26/11). A sessão baixa o arquivo direto do link para o disco dela; o conector do Drive não serve para vídeo grande, porque o conteúdo passaria pela conversa.
+
+- O link precisa estar como "qualquer pessoa com o link". Quem tiver o endereço vê o arquivo, então: só gravação do próprio dono ou material já borrado, e o compartilhamento é desligado depois da entrega.
+- O passo 0 testa com um arquivo de pelo menos 100 MB. Se falhar, vídeo com gravação grande fica no Mac (Remote Control) e a nuvem faz motion, roteiro e peças sem bruto.
+- **A volta ainda está em aberto:** o link só serve para baixar. A cópia leve vai na conversa; como devolver o arquivo cheio ao Drive se testa no passo 0.
 
 ## 10. Quando algo falta
 
@@ -173,7 +178,7 @@ Cada fase termina com algo verificável.
 
 ## 14. A verificar (não afirmado)
 
-- Transferência de vídeo grande para a sessão e de volta.
+- Download de vídeo grande por link do Drive na sessão, e a devolução do arquivo cheio.
 - Skill instalada pelo script aparece para o agente.
 - Render do HyperFrames na máquina da nuvem, e quanto tempo leva.
-- Fonte de `marketing-psychology` e `real-sfx`.
+- Comando que instala só uma skill de um repositório com várias, em versão fixada.
