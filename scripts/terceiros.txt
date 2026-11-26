@@ -1,0 +1,14 @@
+# nome|url|commit|caminho|prioridade
+hyperframes|https://github.com/heygen-com/hyperframes.git|bf966b0cf35e24c0b1f8c14aad34e326b7834f6f|skills/hyperframes|essencial
+hyperframes-cli|https://github.com/heygen-com/hyperframes.git|bf966b0cf35e24c0b1f8c14aad34e326b7834f6f|skills/hyperframes-cli|essencial
+hyperframes-core|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/hyperframes-core|essencial
+hyperframes-animation|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/hyperframes-animation|essencial
+hyperframes-audio|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/hyperframes-audio|essencial
+talking-head-recut|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/talking-head-recut|util
+embedded-captions|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/embedded-captions|util
+marketing-psychology|https://github.com/coreyhaines31/marketingskills.git|e4283c6616bdb3bfcbbb3bb605289c03c9635130|skills/marketing-psychology|util
+real-sfx|https://github.com/Clipwing/skills.git|edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e|skills/real-sfx|util
+motion-graphics|https://github.com/heygen-com/hyperframes.git|9ad12da18a15a3a980163fb0fd05e37a9a42f1db|skills/motion-graphics|ocasional
+style-sampling|https://github.com/heygen-com/hyperframes.git|bf966b0cf35e24c0b1f8c14aad34e326b7834f6f|skills/style-sampling|ocasional
+website-to-video|https://github.com/heygen-com/hyperframes.git|b2dc353725049a0ccecc45db4db8dc8629dc5f5c|skills/website-to-video|ocasional
+motionmaxxing|https://github.com/Tejashmakwana/motionmaxxing.git|8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c|.|ocasional
