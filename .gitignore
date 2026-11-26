@@ -29,6 +29,10 @@ clone*/
 .vigia.pid
 *.bak.*
 
+# Ajustes locais do Claude Code e lixo do Finder
+.claude/settings.local.json
+.DS_Store
+
 # Exceção única de áudio: catálogo CC0 (cada arquivo consta em manifesto-cc0.json)
 !catalog/sounds/cc0/**/*.mp3
 !catalog/sounds/cc0/**/*.wav
