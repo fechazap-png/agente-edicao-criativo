@@ -365,7 +365,7 @@ Aba Code → repositório → branch `agente-na-nuvem` → ambiente configurado.
 > Faça um teste e responda com uma tabela "item | funcionou | medida".
 > 1. Versão do ffmpeg.
 > 2. Sem olhar pastas, quais skills da sua lista começam com "hyperframes"?
-> 3. Rode `bash scripts/instalar-terceiros.sh` e repita a pergunta 2.
+> 3. Rode `bash scripts/instalar-terceiros.sh`, cole a saída exata do script e repita a pergunta 2.
 > 4. Baixe LINK com `scripts/baixar-drive.sh` e informe tamanho, duração, resolução e quanto tempo levou.
 > 5. Corte os primeiros 5 s em 1080x1920 e me entregue o arquivo na conversa.
 > 6. Crie um projeto com `scripts/novo-reel.sh 99 teste`, renderize o modelo com a skill hyperframes-cli e informe o tempo.
@@ -386,7 +386,10 @@ Depois, desligar o compartilhamento do link.
 | render HyperFrames | | | |
 | volta ao Drive | | | |
 
+Como ler o item 3: linhas `já existe` mostram que o gancho instalou ao abrir a sessão; linhas `instalada` mostram que o gancho não rodou ou falhou.
+
 ## Decisões que saem daqui
+- Gancho não rodou: passar a chamada do script para o setup script do ambiente.
 - Skill instalada não aparece: o dono ativa as 13 na conta do claude.ai (ou a instalação passa para o setup script).
 - Download falha: vídeo com bruto grande fica no Mac (Remote Control).
 - Volta ao Drive falha: a entrega é a cópia leve na conversa; o arquivo cheio é gerado no Mac.
@@ -494,10 +497,10 @@ for f in glob.glob(".claude/skills/**/*.md", recursive=True):
                   "Dentro do repositório os recursos estão na raiz; fora dele, `install.sh` registra o caminho. Antes de tudo:")
     open(f, "w", encoding="utf-8").write(t)
 PY
-grep -rn "agente-edicao-criativo/AEC_HOME" .claude/skills
+! grep -rn "agente-edicao-criativo/AEC_HOME" .claude/skills
 ```
 
-Expected: o último `grep` sem saída.
+Expected: sem saída e código 0 (o `!` faz o "nada encontrado" contar como sucesso).
 
 - [ ] **Step 5: Reescrever `install.sh`**
 
@@ -570,10 +573,10 @@ linha("docs/ARQUITETURA.md", "├── skills/",
 t = open("README.md", encoding="utf-8").read().replace("| `skills/` |", "| `.claude/skills/` |")
 open("README.md", "w", encoding="utf-8").write(t)
 PY
-grep -rn "agente-edicao-criativo/AEC_HOME" README.md docs/ARQUITETURA.md docs/MAPA-DE-SKILLS.md install.sh
+! grep -rn "agente-edicao-criativo/AEC_HOME" README.md docs/ARQUITETURA.md docs/MAPA-DE-SKILLS.md install.sh
 ```
 
-Expected: o último `grep` sem saída (sai com 1, é o esperado).
+Expected: sem saída e código 0.
 
 - [ ] **Step 8: Rodar tudo** — `bash scripts/testar.sh` → todos `PASSOU`
 
@@ -581,6 +584,16 @@ Expected: o último `grep` sem saída (sai com 1, é o esperado).
 
 Run: `./install.sh && ls -l ~/.claude/skills | grep -E 'aec-|agente-edicao'`
 Expected: 6 atalhos para o repositório; cópias antigas em `~/.claude/skills.bak/`.
+
+Antes de rodar, confira se algo fora do repositório ainda lê o caminho antigo:
+
+```bash
+grep -rln "agente-edicao-criativo/AEC_HOME" --include='*.md' --include='*.sh' --include='*.py' ~/.claude/skills ~/projects ~/VIDEOS-FECHA-ZAP
+```
+
+Em 26/11 só as 6 cópias instaladas das próprias skills apareciam (serão substituídas). Qualquer outro resultado: mostrar ao dono antes de continuar.
+
+Depois, abrir uma sessão nova dentro do repositório e conferir que cada uma das 6 aparece uma vez (a documentação diz que atalhos para a mesma pasta carregam uma vez só; a skill pessoal tem prioridade sobre a do projeto).
 
 - [ ] **Step 10: Commit**
 
