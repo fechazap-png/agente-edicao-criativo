@@ -13,6 +13,8 @@ Este mapa diz qual skill dispara em cada caso, o que ela lê e quais scripts usa
 
 Outras skills de terceiros citadas por nome: `style-sampling` (amostrar o estilo de uma referência). O `doctor.sh` confere se cada uma está instalada. Nenhuma é copiada para o repositório.
 
+Do plugin `obra/superpowers` (v7.0.2, lido em 26/11/2026) o `doctor.sh` confere cinco skills, citadas só pelo nome: `verification-before-completion` (mesmo princípio do `aec-qa-entrega`), `writing-skills` (manter estas skills), `brainstorming` e `writing-plans` (origem da pasta `docs/superpowers/`) e `systematic-debugging` (só para os scripts, não para edição). As outras nove não têm uso no fluxo de vídeo. Nenhuma foi testada junto com o agente. Instalada como plugin, a skill aparece como `plugin` no `doctor.sh`; fora da pasta de skills ou de `~/.claude/plugins`, aparece como FALTA.
+
 ## Skills de apoio: o que roda junto
 
 Decisão do dono em 25/11/2026. A análise leu descrição, seções e trechos de cada skill; nenhuma foi testada junto com o agente num vídeo real.

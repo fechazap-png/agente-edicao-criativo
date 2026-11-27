@@ -71,9 +71,15 @@ for s in hyperframes:"compor e renderizar motion" \
          style-sampling:"amostrar estilos de referência" \
          marketing-psychology:"gancho, CTA e objeção" \
          motionmaxxing:"motion de peça especial" \
-         website-to-video:"vídeo a partir de site"; do
+         website-to-video:"vídeo a partir de site" \
+         verification-before-completion:"evidência antes de dizer pronto (obra/superpowers)" \
+         writing-skills:"criar e validar skills (obra/superpowers)" \
+         brainstorming:"explorar ideia antes de criar (obra/superpowers)" \
+         writing-plans:"plano de várias etapas (obra/superpowers)" \
+         systematic-debugging:"achar a causa antes de corrigir (obra/superpowers)"; do
   nome="${s%%:*}"; uso="${s#*:}"
   if [ -f "$SKILLS/$nome/SKILL.md" ]; then linha OK "$nome" "-" "$uso"
+  elif [ -n "$(find "$HOME/.claude/plugins" -path "*/skills/$nome/SKILL.md" 2>/dev/null | head -1)" ]; then linha OK "$nome" "plugin" "$uso"
   else linha FALTA "$nome" "-" "$uso"; fi
 done
 
